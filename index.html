@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1014" />
+  <title>FULL COURT — NBA Analyst Network</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <a class="brand-mark" href="#home" aria-label="Full Court home"><span>FC</span><i></i></a>
+      <div class="rail-label">NETWORK</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">◈</span><span>Studio</span></button>
+        <button class="nav-item" data-view="show"><span class="nav-icon">▷</span><span>On air</span><b class="live-dot"></b></button>
+        <button class="nav-item" data-view="standings"><span class="nav-icon">▤</span><span>Standings</span></button>
+        <button class="nav-item" data-view="awards"><span class="nav-icon">✳</span><span>Awards</span></button>
+        <button class="nav-item" data-view="players"><span class="nav-icon">◎</span><span>Players</span></button>
+        <button class="nav-item" data-view="history"><span class="nav-icon">◷</span><span>History</span></button>
+        <button class="nav-item" data-view="network"><span class="nav-icon">⌘</span><span>Network</span></button>
+      </nav>
+      <div class="rail-bottom"><span class="signal-icon">◉</span><span>ARCHIVE<br><strong>CONNECTED</strong></span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left"><span class="eyebrow">FULL COURT NETWORK</span><span class="top-divider">/</span><span id="top-context">STUDIO CONTROL ROOM</span></div>
+        <div class="topbar-right"><span class="season-chip"><i></i><span id="season-label">SEASON NOT SET</span></span><span class="top-date" id="date-label">EPISODE 001</span><button class="icon-button" id="sound-toggle" aria-label="Toggle studio sound" title="Sound ambience">♫</button></div>
+      </header>
+
+      <section class="view active" id="view-home">
+        <div class="studio-stage">
+          <div class="stage-grid"></div><div class="stage-glow"></div>
+          <div class="studio-header"><div><div class="live-kicker"><span class="pulse"></span> THE LEAGUE IS ALWAYS ON</div><h1>THE COURT<br><em>IS OURS.</em></h1><p class="studio-deck">A living archive. A new story every night.</p></div><div class="episode-stamp"><span>TONIGHT'S EDITION</span><strong id="stage-episode">NO. 001</strong><small>THE STORY NEVER STOPS</small></div></div>
+          <div class="studio-wall" aria-label="Three dimensional broadcast studio illustration">
+            <div class="wall-left"><span class="wall-kicker">EASTERN CONFERENCE</span><strong>THE<br>CLIMB</strong><div class="wall-mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>EVERY GAME HAS A CONSEQUENCE</small></div>
+            <div class="wall-center"><div class="wall-ring ring-a"></div><div class="wall-ring ring-b"></div><div class="wall-ball">◉</div><span class="center-word">FULL<br><b>COURT</b></span><small>THE ANALYST DESK · LIVE</small></div>
+            <div class="wall-right"><span class="wall-kicker">WESTERN CONFERENCE</span><strong>LEGENDS<br>NEVER REST</strong><div class="wall-score"><span>FCN</span><b>—</b><i>·</i><b>—</b><span>LIVE</span></div><small>YOUR ARCHIVE / 01</small></div>
+            <div class="stage-floor"></div>
+          </div>
+          <div class="desk-wrap"><div class="desk-top"><span>F C N</span><i>●</i><span>THE ANALYST DESK</span><i>●</i><span>F C N</span></div><div class="desk-front"><span>FULL COURT</span><b>NETWORK</b></div></div>
+          <div class="stage-caption"><span>01 — THE BROADCAST FLOOR</span><span>BUILT ON WHAT HAPPENED. READY FOR WHAT'S NEXT.</span></div>
+        </div>
+
+        <div class="home-grid">
+          <section class="control-card input-card">
+            <div class="section-heading"><div><span class="section-index">01 / THE ARCHIVE</span><h2>Write the canon.</h2></div><span class="saved-indicator" id="save-status"><i></i> ALL CHANGES SAVED</span></div>
+            <p class="card-copy">Paste league history, rivalries, player lore, standings, awards, or any detail that should live beyond tonight.</p>
+            <label class="field-label" for="lore-input">INPUT LORE <span>PERMANENT UNIVERSE MEMORY</span></label>
+            <textarea id="lore-input" placeholder="Example: The Denver Comets have made the conference finals three straight years. Malik Rivers and Jalen Cross have a long-running rivalry..." spellcheck="false"></textarea>
+            <div class="field-footer"><span id="lore-count">0 characters</span><button id="save-lore" class="button button-subtle">SAVE LORE <span>↗</span></button></div>
+          </section>
+          <section class="control-card logs-card">
+            <div class="section-heading"><div><span class="section-index">02 / TONIGHT'S TAPE</span><h2>Bring the receipts.</h2></div><span class="tape-icon">▤</span></div>
+            <p class="card-copy">Drop in game logs or a box score. We'll find the turning point, the voice, and the stakes.</p>
+            <label class="field-label" for="logs-input">GAME LOGS <span>PASTE TEXT · NO FORMAT REQUIRED</span></label>
+            <textarea id="logs-input" placeholder="Celtics 118, Knicks 112 — Jayson Tatum: 34 PTS, 9 REB, 6 AST. Brunson: 29 PTS. Boston closes on a 12–3 run..." spellcheck="false"></textarea>
+            <div class="field-footer"><span id="logs-count">0 characters</span><span class="input-note">TEXT IN. SHOW OUT.</span></div>
+          </section>
+        </div>
+        <div class="launch-row"><div class="launch-note"><span class="launch-spark">✳</span><div><strong>EVERY NIGHT ADDS A PAGE.</strong><small>Your show becomes part of league history.</small></div></div><div class="launch-actions"><button id="new-game" class="button button-quiet">NEW GAME</button><button id="start-show" class="button button-primary"><span class="play-triangle">▶</span> START THE NEXT SHOW <span class="button-arrow">↗</span></button></div></div>
+        <footer class="home-foot"><span>THE NBA, AS IT HAPPENS. THE MYTHOLOGY, AS IT GROWS.</span><span>FCN / EST. EVERY NIGHT</span></footer>
+      </section>
+
+      <section class="view" id="view-show"><div class="view-heading"><div><span class="section-index">LIVE BROADCAST / <span id="show-episode-id">EPISODE 001</span></span><h1 id="show-headline">The night belongs to the bold.</h1><p id="show-subtitle">An analyst's cut of the latest chapter.</p></div><div class="on-air-badge"><i></i> ON AIR</div></div><div class="show-layout"><div class="broadcast-screen"><div class="broadcast-top"><span>FCN / FULL COURT TONIGHT</span><span id="broadcast-time">LIVE · 00:00</span></div><div class="broadcast-art"><div class="broadcast-orbit"></div><div class="broadcast-monogram">FC<span>N</span></div><div class="broadcast-main-copy"><span id="broadcast-tag">THE FEATURE</span><h2 id="broadcast-feature">THE GAME<br>CHANGES EVERYTHING</h2><p id="broadcast-matchup">GAME NIGHT / LEAGUE WIDE</p></div><div class="broadcast-lower"><span id="broadcast-score">THE STORY STARTS HERE</span><span>FULL COURT NETWORK <b>LIVE</b></span></div></div><div class="screen-foot"><span>YOUR LEAGUE. YOUR CANON.</span><button id="next-segment">NEXT SEGMENT <b>→</b></button></div></div><div class="show-side"><div class="tonight-card"><span class="section-index">THE RUN OF SHOW</span><div id="segment-list" class="segment-list"></div></div><div class="lore-meter-card"><div class="meter-head"><span>LORE METER</span><strong id="lore-meter-value">0%</strong></div><div class="meter-track"><i id="lore-meter-fill"></i></div><p id="lore-meter-copy">Every episode deepens the league's mythology.</p></div></div></div><div class="segment-detail" id="segment-detail"></div></section>
+
+      <section class="view" id="view-standings"><div class="view-heading"><div><span class="section-index">THE LANDSCAPE / 01</span><h1>Standings map</h1><p>Every win moves the ground beneath them.</p></div><span class="data-note">LIVE FROM YOUR CANON</span></div><div class="conference-grid"><div class="data-panel"><div class="panel-title"><span>EASTERN CONFERENCE</span><b>01 — 15</b></div><div id="east-table" class="standings-table"></div></div><div class="data-panel"><div class="panel-title"><span>WESTERN CONFERENCE</span><b>01 — 15</b></div><div id="west-table" class="standings-table"></div></div></div><div class="standings-note"><span>◈</span><div><strong>THE MAP IS NEVER FINISHED.</strong><small>Paste new standings in Input Lore to update the league landscape.</small></div></div></section>
+
+      <section class="view" id="view-awards"><div class="view-heading"><div><span class="section-index">THE RACE / 02</span><h1>Awards radar</h1><p>Legacies are made in the margins.</p></div><span class="data-note">RACE STATUS / BUILDING</span></div><div id="award-grid" class="award-grid"></div><div class="data-panel leaderboard-panel"><div class="panel-title"><span>LEADERBOARD RADAR</span><b>THE NUMBERS THAT MOVE THE ROOM</b></div><div id="leaderboard" class="leaderboard"></div></div></section>
+
+      <section class="view" id="view-players"><div class="view-heading"><div><span class="section-index">THE DOSSIER ROOM / 03</span><h1>Player personality book</h1><p>Numbers tell you what happened. Personality tells you what it meant.</p></div><span class="data-note">PLAYER FILES / <b id="player-count">00</b></span></div><div class="player-search"><span>⌕</span><input id="player-search" placeholder="Search player dossiers" aria-label="Search player dossiers"><span>FILTER / ALL</span></div><div id="player-grid" class="player-grid"></div></section>
+
+      <section class="view" id="view-history"><div class="view-heading"><div><span class="section-index">THE PERMANENT RECORD / 04</span><h1>League history</h1><p>Nothing disappears. The past is always in the room.</p></div><span class="data-note">CANON / PRESERVED</span></div><div class="history-layout"><div class="timeline" id="timeline"></div><aside class="history-aside"><span class="section-index">THE LORE METER</span><div class="big-meter" id="big-lore-meter">0<small>%</small></div><p>Each game, rivalry and revelation layers another story into the league.</p><div class="history-stat"><span>EPISODES AIRED</span><b id="history-episodes">00</b></div><div class="history-stat"><span>CANON CHARACTERS</span><b id="history-players">00</b></div><div class="history-stat"><span>ARCHIVE STATUS</span><b class="status-green">PRESERVED</b></div></aside></div></section>
+
+      <section class="view" id="view-network"><div class="view-heading"><div><span class="section-index">THE WEB / 05</span><h1>Network connections</h1><p>Follow the signal between teams, players, and old wounds.</p></div><span class="data-note">BENCH SIGNAL / ACTIVE</span></div><div class="network-layout"><div class="network-map" id="network-map"><div class="network-lines"></div><div class="network-center">THE<br><b>LEAGUE</b></div><div class="network-node node-top">RIVALRIES<small>THE OLD WOUNDS</small></div><div class="network-node node-left">PLAYERS<small>THE HUMAN STORY</small></div><div class="network-node node-right">FRANCHISES<small>THE CITY'S HOPE</small></div><div class="network-node node-bottom">HISTORY<small>THE LONG GAME</small></div><div class="network-pulse"></div></div><div class="network-side"><div class="data-panel"><div class="panel-title"><span>BENCH SIGNAL REPORT</span><b>SIDELINE / LIVE</b></div><div id="bench-report" class="bench-report"></div></div><div class="data-panel lore-web"><div class="panel-title"><span>LORE WEB</span><b>CONNECTED CANON</b></div><div id="lore-web-list"></div></div></div></div></section>
+    </main>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="modal-backdrop" id="confirm-modal" aria-hidden="true"><div class="confirm-box"><span class="section-index">A NEW LEAGUE BEGINS</span><h2>Erase this universe?</h2><p>This permanently clears saved lore, episodes, player files, and standings from this browser.</p><div><button id="cancel-new" class="button button-quiet">KEEP THIS UNIVERSE</button><button id="confirm-new" class="button button-danger">WIPE & START FRESH</button></div></div></div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
