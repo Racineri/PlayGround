@@ -1,42 +1,101 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#080b10"><title>ISOLATION — Own the moment</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap');
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080b10;color:#f5f4f0;font-family:'DM Sans',sans-serif;touch-action:none}#game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}.shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,8,12,.78),transparent 21%,transparent 68%,rgba(5,8,12,.58))}.top{position:fixed;top:25px;left:34px;right:34px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}.brand{font:800 22px 'Barlow Condensed';letter-spacing:5px}.brand span{color:#d7fa56}.sub{font-size:9px;letter-spacing:2.5px;color:#8f969d;margin-top:4px}.topright{display:flex;gap:14px;align-items:center;pointer-events:auto}.pill{border:1px solid #ffffff24;background:#0c1117bb;padding:10px 15px;border-radius:3px;font-size:10px;letter-spacing:1.3px;color:#b4bac1}.speed{display:flex;border:1px solid #ffffff27;background:#0c1117dd;padding:4px;gap:2px}.speed button{font:600 9px 'DM Sans';letter-spacing:.7px;color:#899198;background:transparent;border:0;padding:9px 11px;cursor:pointer}.speed button.active{background:#d7fa56;color:#10140a}.score{position:fixed;top:96px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:23px;text-align:center;pointer-events:none}.score .num{font:700 40px 'Barlow Condensed';line-height:1}.score small{display:block;font-size:8px;letter-spacing:2px;color:#9ca2a8;margin-top:4px}.score .dash{font:500 16px 'Barlow Condensed';color:#687078}.clock{font:600 10px 'DM Sans';letter-spacing:2px;color:#d7fa56;margin-top:7px}.leftinfo{position:fixed;left:35px;top:49%;font-size:9px;letter-spacing:2px;line-height:1.9;color:#c5c9c9;pointer-events:none}.leftinfo b{font:700 19px 'Barlow Condensed';letter-spacing:2px;color:#fff;display:block}.hint{position:fixed;top:48%;right:36px;text-align:right;font-size:9px;letter-spacing:1.6px;line-height:2;color:#c5c9c9;pointer-events:none}.hint strong{color:#d7fa56}.bottom{position:fixed;bottom:25px;left:34px;right:34px;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}.leftcontrols{display:flex;align-items:flex-end;gap:15px}.stick{width:116px;height:116px;border-radius:50%;border:1px solid #ffffff36;background:radial-gradient(circle,#ffffff12,#0b1018aa 68%);position:relative;pointer-events:auto;touch-action:none}.stick:before,.stick:after{content:'';position:absolute;background:#ffffff16}.stick:before{height:1px;width:100%;top:50%}.stick:after{width:1px;height:100%;left:50%}.knob{position:absolute;width:42px;height:42px;border:1px solid #ffffff55;border-radius:50%;background:#d7fa56e8;left:37px;top:37px;box-shadow:0 0 24px #d7fa5644;pointer-events:none}.controlcaption{font-size:8px;letter-spacing:2px;color:#a4aab0;padding-bottom:4px}.rightcontrols{display:flex;align-items:flex-end;gap:12px}.gesture{width:160px;height:108px;border:1px dashed #ffffff38;background:#0a0e14aa;display:grid;place-items:center;text-align:center;color:#a9afb5;font-size:9px;letter-spacing:1.5px;pointer-events:auto;touch-action:none;position:relative}.gesture:after{content:'↕';position:absolute;font-size:29px;color:#d7fa56;opacity:.65}.gesture span{align-self:end;padding-bottom:10px}.gesture small{position:absolute;top:10px;font-size:8px;color:#69727a;letter-spacing:1.4px}.action{height:46px;padding:0 17px;border:1px solid #ffffff38;background:#111720e8;color:#d8dddc;font:600 9px 'DM Sans';letter-spacing:1.2px;cursor:pointer;pointer-events:auto}.action:hover,.action.on{border-color:#d7fa56;color:#d7fa56}.toast{position:fixed;top:36%;left:50%;transform:translate(-50%,-50%);font:800 32px 'Barlow Condensed';letter-spacing:4px;color:#d7fa56;text-shadow:0 3px 28px #000;opacity:0;transition:opacity .22s;pointer-events:none}.toast.show{opacity:1}.feedback{position:fixed;top:35%;left:50%;transform:translateX(-50%);font:800 13px 'Barlow Condensed';letter-spacing:3px;color:#d7fa56;opacity:0;pointer-events:none}.feedback.show{opacity:1}.intro{position:fixed;inset:0;background:#080b10eF;display:grid;place-items:center;z-index:5;transition:opacity .5s}.intro.hide{opacity:0;pointer-events:none}.introcard{text-align:center;max-width:560px;padding:30px}.eyebrow{font-size:9px;letter-spacing:4px;color:#d7fa56}.intro h1{font:900 clamp(70px,14vw,132px)/.8 'Barlow Condensed';letter-spacing:3px;margin:24px 0 16px}.intro p{font-size:12px;color:#9aa1a7;line-height:1.9;max-width:440px;margin:0 auto 26px}.start{background:#d7fa56;color:#11150a;border:0;padding:15px 32px;font:800 12px 'DM Sans';letter-spacing:2px;cursor:pointer}.footnote{margin-top:17px;color:#626b72;font-size:9px;letter-spacing:1px}.sound{cursor:pointer}
-@media(max-width:700px){.top{top:15px;left:16px;right:16px}.brand{font-size:18px}.sub{font-size:7px}.topright{gap:5px;flex-direction:column;align-items:flex-end}.pill{padding:6px 9px;font-size:8px}.speed button{font-size:8px;padding:7px 6px}.score{top:88px;gap:15px}.score .num{font-size:31px}.leftinfo{left:14px;top:37%;font-size:7px}.leftinfo b{font-size:15px}.hint{right:14px;top:37%;font-size:7px}.bottom{left:14px;right:14px;bottom:14px}.stick{width:104px;height:104px}.knob{left:31px;top:31px}.gesture{width:110px;height:90px}.action{height:39px;padding:0 9px;font-size:8px}.controlcaption{font-size:7px}.leftcontrols{gap:8px}.rightcontrols{gap:6px}.score small{font-size:7px}}
-</style></head><body>
-<div id="game"></div><div class="shade"></div>
-<div class="top"><div><div class="brand">ISO<span>▰</span>LATION</div><div class="sub">THE ART OF GETTING A BUCKET</div></div><div class="topright"><div class="pill">POSSESSION <b style="color:#d7fa56">01</b></div><div class="speed"><button data-speed="0" class="active">SLOW</button><button data-speed="1">NORMAL</button><button data-speed="2">ULTRA</button></div></div></div>
-<div class="score"><div><div class="num" id="youScore">00</div><small>OFFENSE</small></div><div><div class="dash">—</div><div class="clock" id="clock">12:00</div></div><div><div class="num" id="defScore">00</div><small>DEFENSE</small></div></div>
-<div class="leftinfo"><b id="stance">TRIPLE THREAT</b>READ THE DEFENDER<br>CREATE YOUR SPACE</div><div class="hint"><strong id="moveName">READY TO CREATE</strong><br>SWIPE TO STRING MOVES<br>DOWN + HOLD · UP TO RELEASE</div>
-<div class="bottom"><div class="leftcontrols"><div class="stick" id="stick"><div class="knob" id="knob"></div></div><div class="controlcaption">MOVE</div></div><div class="rightcontrols"><button class="action" id="reset">RESET</button><div class="gesture" id="gesture"><small>GESTURE ZONE</small><span>HANDLE / SHOOT</span></div><button class="action sound" id="sound">SOUND ON</button></div></div>
-<div class="toast" id="toast">CROSSOVER</div><div class="feedback" id="feedback">PERFECT RELEASE</div>
-<div class="intro" id="intro"><div class="introcard"><div class="eyebrow">A ONE-ON-ONE CREATION LAB</div><h1>ISOLATION</h1><p>Own the pace. Read the defender. Create the shot.<br>Move with the left stick. Swipe anywhere in the gesture zone to break down your matchup. Pull down and hold, then swipe up to shoot.</p><button class="start" id="start">STEP ON THE COURT&nbsp; →</button><div class="footnote">SLOW MOTION IS THE DEFAULT. THE MOMENT IS YOURS.</div></div></div>
-<script src="./three.min.js"></script><script>
-(()=>{const T=THREE,scene=new T.Scene();scene.background=new T.Color(0x101820);scene.fog=new T.Fog(0x101820,22,50);const camera=new T.PerspectiveCamera(39,innerWidth/innerHeight,.1,100);camera.position.set(0,9.5,17.8);camera.lookAt(0,1,0);const renderer=new T.WebGLRenderer({antialias:true,alpha:false});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.getElementById('game').appendChild(renderer.domElement);
-scene.add(new T.HemisphereLight(0xdceaff,0x25221d,2));const key=new T.DirectionalLight(0xffe8c7,3.4);key.position.set(-5,11,7);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);const rimlight=new T.DirectionalLight(0x9fc9ff,2.2);rimlight.position.set(4,7,-8);scene.add(rimlight);
-const mat=(c,r=.6,m=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});const floorMat=mat(0x302d29,.32),lineMat=mat(0xd6c7a9,.42),orange=mat(0xd65a24,.36),skin=mat(0x9a6044,.62),shoe=mat(0xf1eee1,.38),white=mat(0xe5e5df,.42),jersey=mat(0xd7fa56,.5),darkjersey=mat(0x24364a,.5);
-const floor=new T.Mesh(new T.PlaneGeometry(30,28),floorMat);floor.rotation.x=-Math.PI/2;floor.position.y=-.05;floor.receiveShadow=true;scene.add(floor);function line(x1,z1,x2,z2,material=lineMat,r=.018){let dx=x2-x1,dz=z2-z1,l=Math.hypot(dx,dz),m=new T.Mesh(new T.CylinderGeometry(r,r,l,8),material);m.rotation.x=Math.PI/2;m.position.set((x1+x2)/2,.015,(z1+z2)/2);m.rotation.z=-Math.atan2(dx,dz);scene.add(m)}
-// court boundary, key, arc, lane markings
-line(-7,-8,7,-8,lineMat);line(-7,8,7,8,lineMat);line(-7,-8,-7,8,lineMat);line(7,-8,7,8,lineMat);line(-2.45,-8,-2.45,0,lineMat);line(2.45,-8,2.45,0,lineMat);line(-2.45,0,2.45,0,lineMat);line(-2.45,-4.5,2.45,-4.5,lineMat);for(let i=0;i<32;i++){let a=Math.PI*i/31;line(6.75*Math.cos(a),-8+6.75*Math.sin(a),6.75*Math.cos(a+.009),-8+6.75*Math.sin(a+.009),lineMat,.025)}
-const circle=new T.Mesh(new T.TorusGeometry(1.8,.022,8,64),lineMat);circle.rotation.x=Math.PI/2;circle.position.set(0,.025,0);scene.add(circle);
-// hoop and backboard
-const pole=new T.Mesh(new T.CylinderGeometry(.11,.15,4.1,12),mat(0x333a40,.32));pole.position.set(0,2,-8.2);pole.castShadow=true;scene.add(pole);const board=new T.Mesh(new T.BoxGeometry(2.1,1.22,.09),mat(0xc9d3d4,.28));board.position.set(0,3.55,-7.95);board.castShadow=true;scene.add(board);const boardFrame=new T.Mesh(new T.BoxGeometry(.65,.42,.018),mat(0xd65a24));boardFrame.position.set(0,3.38,-7.88);scene.add(boardFrame);const hoop=new T.Mesh(new T.TorusGeometry(.47,.045,10,32),orange);hoop.rotation.x=Math.PI/2;hoop.position.set(0,3.02,-7.18);hoop.castShadow=true;scene.add(hoop);const net=new T.Mesh(new T.CylinderGeometry(.39,.25,.62,16,1,true),new T.MeshStandardMaterial({color:0xf0eee6,wireframe:true,transparent:true,opacity:.52}));net.position.set(0,2.7,-7.18);scene.add(net);
-// arena architecture and warm vertical lights
-const wallMat=mat(0x17212b,.8),wall=new T.Mesh(new T.BoxGeometry(30,6,.5),wallMat);wall.position.set(0,3,-12);scene.add(wall);for(let x=-12;x<=12;x+=4){let bar=new T.Mesh(new T.BoxGeometry(.045,4,.06),mat(0xd7fa56,.5));bar.position.set(x,3,-11.73);scene.add(bar)}for(let x=-10;x<=10;x+=5){let lamp=new T.PointLight(0xb8d5ff,14,11);lamp.position.set(x,6,-5);scene.add(lamp)}
-function ball(){const g=new T.Group(),b=new T.Mesh(new T.SphereGeometry(.24,24,20),orange);b.castShadow=true;g.add(b);for(let i=0;i<3;i++){const seam=new T.Mesh(new T.TorusGeometry(.242,.008,5,40),mat(0x322119));seam.rotation.set(i*.85,i*1.1,i*.5);g.add(seam)}return g}
-function makePlayer(isHero){const root=new T.Group();scene.add(root);const clothes=isHero?jersey:darkjersey;const torso=new T.Mesh(new T.CapsuleGeometry(.37,.69,5,12),clothes);torso.position.y=1.42;torso.castShadow=true;root.add(torso);const shorts=new T.Mesh(new T.BoxGeometry(.68,.4,.38),clothes);shorts.position.y=.92;root.add(shorts);const head=new T.Mesh(new T.SphereGeometry(.22,20,16),skin);head.position.y=2.16;head.castShadow=true;root.add(head);const hair=new T.Mesh(new T.SphereGeometry(.225,16,12,0,Math.PI*2,0,Math.PI*.45),mat(isHero?0x171615:0x24201d));hair.position.y=2.2;root.add(hair);const arms=[],legs=[];for(let side of [-1,1]){let arm=new T.Mesh(new T.CapsuleGeometry(.105,.48,4,10),skin);arm.position.set(side*.48,1.47,0);arm.rotation.z=side*-.12;root.add(arm);arms.push(arm);let leg=new T.Mesh(new T.CapsuleGeometry(.13,.52,4,10),skin);leg.position.set(side*.2,.49,0);root.add(leg);legs.push(leg);let sh=new T.Mesh(new T.BoxGeometry(.25,.12,.42),shoe);sh.position.set(side*.2,.12,.08);root.add(sh)}const b=ball();b.position.set(.47,.64,.14);root.add(b);return{root,torso,arms,legs,ball:b,hero:isHero}}
-const hero=makePlayer(true),defender=makePlayer(false);hero.root.position.set(0,0,1.7);defender.root.position.set(.25,0,-.8);defender.root.rotation.y=Math.PI;let time=0,mode=0,active=false,shot=null,ballFlight=null,score=0,opp=0,moveTimer=0,toastTimer=0,feedbackTimer=0,stamina=100,combo=0,lastSwipe=0,held=false,input={x:0,y:0},target={x:0,z:0},sound=true;const labels=['SLOW MOTION','NORMAL SPEED','SUPER SLOW MOTION'],speed=[.48,1,.24];
-const stick=document.getElementById('stick'),knob=document.getElementById('knob');let stickId=null;function setStick(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,len=Math.hypot(dx,dy),max=r.width*.36,k=Math.min(1,max/(len||1));input.x=dx*k/max;input.y=-dy*k/max;knob.style.transform=`translate(${dx*k}px,${dy*k}px)`}stick.addEventListener('pointerdown',e=>{stickId=e.pointerId;stick.setPointerCapture(stickId);setStick(e)});stick.addEventListener('pointermove',e=>{if(e.pointerId===stickId)setStick(e)});function releaseStick(){stickId=null;input.x=0;input.y=0;knob.style.transform=''}stick.addEventListener('pointerup',releaseStick);stick.addEventListener('pointercancel',releaseStick);
-function pop(text){const el=document.getElementById('toast');el.textContent=text;el.classList.add('show');toastTimer=1.05;document.getElementById('moveName').textContent=text}const moves=['CROSSOVER','BETWEEN THE LEGS','BEHIND THE BACK','HESITATION','SNATCHBACK','IN & OUT','STEPBACK','SPIN ESCAPE','POUND → BURST'];function doMove(dx,dy,dist){if(shot)return;let now=performance.now(),move;if(held||dy<-.3&&dist>22){startShot();return}if(Math.abs(dx)<12&&Math.abs(dy)<12){move='SIZE UP'}else if(dist>120&&Math.abs(dx)>Math.abs(dy)*1.2)move=dx<0?'CROSSOVER':'BEHIND THE BACK';else if(dy>25)move=dy>80?'STEPBACK':'SNATCHBACK';else if(dy< -15)move='HESITATION';else if(Math.abs(dx)>Math.abs(dy))move=dx<0?'BETWEEN THE LEGS':'IN & OUT';else move=moves[Math.floor(Math.random()*moves.length)];if(now-lastSwipe<850)combo++;else combo=0;lastSwipe=now;pop(combo>=2?'COMBO × '+(combo+1):move);moveTimer=.55;let dir=Math.sign(dx|| (Math.random()-.5));if(move==='STEPBACK'||move==='SNATCHBACK'){target.x=hero.root.position.x+dir*.85;target.z=hero.root.position.z+.55}else if(move==='SPIN ESCAPE'||move==='BEHIND THE BACK'){target.x=hero.root.position.x+dir*1.05;target.z=hero.root.position.z-.4}else{target.x=hero.root.position.x+dir*(.48+Math.random()*.3);target.z=hero.root.position.z-(Math.abs(dy)>20?.3:.04)}target.x=T.MathUtils.clamp(target.x,-4.8,4.8);target.z=T.MathUtils.clamp(target.z,-4,5)}
-const gesture=document.getElementById('gesture');let gestureStart=null;gesture.addEventListener('pointerdown',e=>{gesture.setPointerCapture(e.pointerId);gestureStart={x:e.clientX,y:e.clientY,t:performance.now()};held=false});gesture.addEventListener('pointermove',e=>{if(gestureStart&&gestureStart.y-e.clientY>30){held=true;document.getElementById('stance').textContent='SHOT LOADING'}});gesture.addEventListener('pointerup',e=>{if(!gestureStart)return;const dx=e.clientX-gestureStart.x,dy=e.clientY-gestureStart.y,d=Math.hypot(dx,dy);if(held||dy< -35){startShot()}else doMove(dx,dy,d);gestureStart=null;held=false;document.getElementById('stance').textContent='TRIPLE THREAT'});gesture.addEventListener('pointercancel',()=>{gestureStart=null;held=false});
-let loadStart=0;function startShot(){if(shot||ballFlight)return;shot={t:0,duration:1.35,release:.53,perfect:Math.random()>.35};loadStart=performance.now();document.getElementById('stance').textContent='SHOT GATHER';pop('SET YOUR RHYTHM')}
-function finishShot(){if(!shot)return;const quality=shot.perfect?'PERFECT RELEASE':Math.random()>.5?'SLIGHTLY EARLY':'SLIGHTLY LATE';let el=document.getElementById('feedback');el.textContent=quality;el.classList.add('show');feedbackTimer=1.5;ballFlight={t:0,scored:shot.perfect||Math.random()>.55};shot=null;document.getElementById('stance').textContent='FOLLOW THROUGH'}
-document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{mode=+b.dataset.speed;document.querySelectorAll('[data-speed]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('clock').textContent=labels[mode]});document.getElementById('start').onclick=()=>{active=true;document.getElementById('intro').classList.add('hide')};if(/[?&]start(?:[=&]|$)/.test(location.search))document.getElementById('start').click();document.getElementById('reset').onclick=()=>{hero.root.position.set(0,0,1.7);defender.root.position.set(.25,0,-.8);score=opp=0;shot=ballFlight=null;document.getElementById('youScore').textContent='00';document.getElementById('defScore').textContent='00';pop('CHECK BALL')};document.getElementById('sound').onclick=e=>{sound=!sound;e.target.textContent=sound?'SOUND ON':'SOUND OFF';e.target.classList.toggle('on',!sound)};
-function animate(){requestAnimationFrame(animate);let raw=Math.min(.05,clockDelta()),dt=raw*speed[mode];time+=dt;const hx=hero.root.position.x,hz=hero.root.position.z;if(active&&!shot&&!ballFlight){let ix=input.x,iz=-input.y;let speedMag=Math.hypot(ix,iz);if(speedMag>.08){let factor=speedMag>1?1:speedMag;target.x=T.MathUtils.clamp(hx+ix*.075*factor,-5.5,5.5);target.z=T.MathUtils.clamp(hz+iz*.075*factor,-5.5,6)}hero.root.position.x=T.MathUtils.damp(hx,target.x,3.5,dt);hero.root.position.z=T.MathUtils.damp(hz,target.z,3.5,dt);hero.root.rotation.y=T.MathUtils.damp(hero.root.rotation.y,Math.atan2(defender.root.position.x-hx,defender.root.position.z-hz),3,dt);let dx=hx-defender.root.position.x,dz=hz-defender.root.position.z,dist=Math.hypot(dx,dz),desired=dist>1.45?1.35:.95;let defTargetX=hx+(dx/(dist||1))*desired;let defTargetZ=hz+(dz/(dist||1))*desired;defender.root.position.x=T.MathUtils.damp(defender.root.position.x,T.MathUtils.clamp(defTargetX,-5.2,5.2),dist<1.2?1.1:1.8,dt);defender.root.position.z=T.MathUtils.damp(defender.root.position.z,defTargetZ,1.8,dt);defender.root.rotation.y=T.MathUtils.damp(defender.root.rotation.y,Math.atan2(hx-defender.root.position.x,hz-defender.root.position.z)+Math.PI,3,dt);if(dist<.8&&Math.random()<dt*.07){defender.root.position.x+=Math.sign(defender.root.position.x-hx)*.4;pop('BODY UP')}}
-moveTimer=Math.max(0,moveTimer-dt);hero.legs.forEach((l,i)=>l.rotation.x=Math.sin(time*7+i*Math.PI)*Math.min(.22,Math.hypot(input.x,input.y)*.22));hero.arms[0].rotation.z=Math.sin(time*5)*.12;hero.arms[1].rotation.z=-.25+Math.sin(time*5+1)*.12;hero.torso.rotation.x=moveTimer?-.14:0;hero.ball.position.set(.45+Math.sin(time*7)*.08,.58+Math.abs(Math.sin(time*7))*.23,.14);hero.ball.rotation.x+=dt*3;
-defender.legs.forEach((l,i)=>l.rotation.x=Math.sin(time*5+i*Math.PI)*.12);defender.arms.forEach((a,i)=>a.rotation.z=(i?1:-1)*(-.2+Math.sin(time*4+i)*.08));if(shot){shot.t+=dt;if(shot.t>shot.duration*shot.release)finishShot();hero.ball.position.set(.28,.85+Math.min(1,shot.t*2)*.9,.1);hero.arms[1].rotation.z=-.9}if(ballFlight){ballFlight.t+=dt;let p=Math.min(1,ballFlight.t/1.45);const start=new T.Vector3(hero.root.position.x+.4,2.5,hero.root.position.z),end=new T.Vector3(0,3,-7.18);let arc=start.clone().lerp(end,p);arc.y+=Math.sin(p*Math.PI)*2.2;hero.ball.position.copy(hero.root.worldToLocal(arc));hero.ball.rotation.x+=dt*9;if(p>=1){if(ballFlight.scored){score++;document.getElementById('youScore').textContent=String(score).padStart(2,'0');pop('BUCKET — '+(shot?.perfect?'PURE':'CASH'))}else pop('OFF THE IRON');ballFlight=null;hero.ball.position.set(.45,.65,.1);document.getElementById('stance').textContent='TRIPLE THREAT'}}if(toastTimer>0&&(toastTimer-=dt)<=0)document.getElementById('toast').classList.remove('show');if(feedbackTimer>0&&(feedbackTimer-=dt)<=0)document.getElementById('feedback').classList.remove('show');camera.position.x=T.MathUtils.damp(camera.position.x,hero.root.position.x*.18,1.1,dt);camera.lookAt(hero.root.position.x*.12,1.1,0);renderer.render(scene,camera)}let prev=performance.now();function clockDelta(){let n=performance.now(),d=(n-prev)/1000;prev=n;return d}animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-})();
-</script></body></html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#070a0e">
+<title>ISOLATION — Fever Rules 1v1</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070a0e'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23d7fa56'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body class="intro-active">
+<div id="game"></div>
+<div class="vignette" id="vignette"></div>
+<div class="grain"></div>
+
+<header class="top">
+  <div class="brand">ISO<span>▰</span>LATION<div class="sub">FEVER RULES · 20s SHOT CLOCK · 3:00</div></div>
+  <div class="topright">
+    <div class="pill">POSSESSION <b id="possPill">YOU</b></div>
+    <div class="speed" id="speed">
+      <button data-speed="0" class="active">SLOW</button>
+      <button data-speed="1">NORMAL</button>
+      <button data-speed="2">SUPER SLOW</button>
+    </div>
+  </div>
+</header>
+
+<div class="scoreboard">
+  <div class="team"><span>YOU</span><b id="youScore">00</b></div>
+  <div class="mid">
+    <div class="gameclock" id="gameClock">3:00</div>
+    <div class="shotclock"><small>SHOT</small><b id="shotClock">20</b></div>
+  </div>
+  <div class="team right"><b id="aiScore">00</b><span>AI</span></div>
+</div>
+<div class="aiRead" id="aiRead">AI // DEFENSE</div>
+
+<div class="leftinfo">
+  <b id="stance">TRIPLE THREAT</b>
+  <span id="subStance">READ THE DEFENDER<br>CREATE YOUR SPACE</span>
+</div>
+<div class="hint" id="hint"><strong id="moveName">READY TO CREATE</strong><br><span id="hintBody">SWIPE TO STRING MOVES<br>DOWN + HOLD · UP TO RELEASE</span></div>
+
+<div class="shotmeter" id="shotMeter"><div class="smWindow"></div><div class="smFill" id="smFill"></div><div class="smLabel">RHYTHM</div></div>
+
+<div class="bottom">
+  <div class="leftcontrols">
+    <div class="stickwrap">
+      <div class="stick" id="stick"><div class="knob" id="knob"></div></div>
+      <div class="caption">MOVE</div>
+    </div>
+    <div class="meters">
+      <div class="meterlabel">FEVER</div>
+      <div class="bar"><i id="feverFill"></i></div>
+      <button id="feverBtn" class="feverbtn" disabled>FEVER</button>
+    </div>
+  </div>
+  <div class="rightcontrols">
+    <button class="action" id="reset">RESET</button>
+    <div class="gesture" id="gesture">
+      <small id="gestureLabel">OFFENSE</small>
+      <div class="gestIcon">↕</div>
+      <span id="gestureHint">SWIPE · HOLD ↓ THEN ↑</span>
+    </div>
+    <button class="action" id="sound">SOUND ON</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">CROSSOVER</div>
+<div class="feedback" id="feedback">PERFECT RELEASE</div>
+
+<div class="overlay hidden" id="gameover">
+  <div class="overlaycard">
+    <div class="eyebrow">FINAL · FEVER RULES</div>
+    <h2 id="finalTitle">YOU WIN</h2>
+    <div class="finalScore"><b id="finalYou">00</b><span>—</span><b id="finalAi">00</b></div>
+    <p id="finalNote">3:00 GAME CLOCK · 20s SHOT CLOCK</p>
+    <button class="start" id="again">RUN IT BACK →</button>
+  </div>
+</div>
+
+<div class="intro" id="intro">
+  <div class="introcard">
+    <div class="eyebrow">A 1v1 SHOT-CREATION LAB · FEVER RULES</div>
+    <h1>ISOLATION</h1>
+    <p>Own the pace. Read the defender. Create the shot.<br>Score, get a stop, clear the ball, and do it again. A 3:00 game with a 20-second shot clock and a Fever meter that rewards clean creation.</p>
+    <div class="keys">
+      <div><b>MOVE</b>LEFT STICK · ANALOG PACE</div>
+      <div><b>DRIBBLE</b>SWIPE THE GESTURE ZONE</div>
+      <div><b>SHOOT</b>DOWN + HOLD · UP TO RELEASE</div>
+      <div><b>DEFEND</b>SWIPE = STEAL · HOLD = CONTEST</div>
+    </div>
+    <button class="start" id="start">STEP ON THE COURT →</button>
+    <div class="footnote">RULESET &amp; AI ACTION MODEL INSPIRED BY <a href="https://github.com/NeteaseFuxiRL/FeverBasketball" target="_blank" rel="noopener">FEVERBASKETBALL</a> · NETEASE FUXI</div>
+  </div>
+</div>
+
+<script src="./three.min.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>
