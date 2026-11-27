@@ -37,13 +37,15 @@
         <div class="studio-stage">
           <div class="stage-grid"></div><div class="stage-glow"></div>
           <div class="studio-header"><div><div class="live-kicker"><span class="pulse"></span> THE LEAGUE IS ALWAYS ON</div><h1>THE COURT<br><em>IS OURS.</em></h1><p class="studio-deck">A living archive. A new story every night.</p></div><div class="episode-stamp"><span>TONIGHT'S EDITION</span><strong id="stage-episode">NO. 001</strong><small>THE STORY NEVER STOPS</small></div></div>
-          <div class="studio-wall" aria-label="Three dimensional broadcast studio illustration">
-            <div class="wall-left"><span class="wall-kicker">EASTERN CONFERENCE</span><strong>THE<br>CLIMB</strong><div class="wall-mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>EVERY GAME HAS A CONSEQUENCE</small></div>
-            <div class="wall-center"><div class="wall-ring ring-a"></div><div class="wall-ring ring-b"></div><div class="wall-ball">◉</div><span class="center-word">FULL<br><b>COURT</b></span><small>THE ANALYST DESK · LIVE</small></div>
-            <div class="wall-right"><span class="wall-kicker">WESTERN CONFERENCE</span><strong>LEGENDS<br>NEVER REST</strong><div class="wall-score"><span>FCN</span><b>—</b><i>·</i><b>—</b><span>LIVE</span></div><small>YOUR ARCHIVE / 01</small></div>
-            <div class="stage-floor"></div>
+          <div class="studio-wall studio-3d-shell" aria-label="Live three-dimensional broadcast set">
+            <canvas id="studio-canvas" class="studio-canvas"></canvas>
+            <div class="studio-set-ui">
+              <div class="set-side set-left"><span>F C N</span><strong>ANALYST<br>DESK</strong></div>
+              <div class="set-center"><span>FULL COURT</span><b>NETWORK</b></div>
+              <div class="set-side set-right"><span>LIVE</span><strong id="set-episode">EPISODE 001</strong></div>
+            </div>
           </div>
-          <div class="desk-wrap"><div class="desk-top"><span>F C N</span><i>●</i><span>THE ANALYST DESK</span><i>●</i><span>F C N</span></div><div class="desk-front"><span>FULL COURT</span><b>NETWORK</b></div></div>
+          <div class="desk-wrap studio-desk-overlay"><div class="desk-top"><span>F C N</span><i>●</i><span>THE ANALYST DESK</span><i>●</i><span>F C N</span></div><div class="desk-front"><span>FULL COURT</span><b>NETWORK</b></div></div>
           <div class="stage-caption"><span>01 — THE BROADCAST FLOOR</span><span>BUILT ON WHAT HAPPENED. READY FOR WHAT'S NEXT.</span></div>
         </div>
 
@@ -82,6 +84,10 @@
     <div class="toast" id="toast" role="status"></div>
     <div class="modal-backdrop" id="confirm-modal" aria-hidden="true"><div class="confirm-box"><span class="section-index">A NEW LEAGUE BEGINS</span><h2>Erase this universe?</h2><p>This permanently clears saved lore, episodes, player files, and standings from this browser.</p><div><button id="cancel-new" class="button button-quiet">KEEP THIS UNIVERSE</button><button id="confirm-new" class="button button-danger">WIPE & START FRESH</button></div></div></div>
   </div>
+  <script type="importmap">
+    {"imports":{"three":"https://unpkg.com/three@0.169.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.169.0/examples/jsm/"}}
+  </script>
+  <script type="module" src="studio3d.js"></script>
   <script src="game.js"></script>
 </body>
 </html>
