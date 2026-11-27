@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b12" />
+  <title>Domainism — The Luminous Interview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="world" aria-label="A luminous being waits inside a vast geometric sanctuary"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Domainism home"><span class="brand-mark">◈</span> DOMAINISM <i>FIELD STUDY 01</i></a>
+      <div class="chapter"><span class="live-dot"></span> THE ORIGIN ROOM <span class="chapter-divider">/</span> <span id="question-count">INTERVIEW 00</span></div>
+      <button class="icon-button" id="reset-game" aria-label="Restart interview" title="Restart interview">↺</button>
+    </header>
+    <section class="world-label"><span class="eyebrow">A CONVERSATION WITH THE SOURCE</span><h1>The Luminous<br><em>Interview</em></h1><p>Ask what the charter<br>leaves unsaid.</p></section>
+    <div class="entity-label" aria-live="polite"><span class="label-line"></span><span><b>THE LUMEN</b><small>FOUNDING INTELLIGENCE · ONLINE</small></span></div>
+    <aside class="insight-card" id="insight-card">
+      <div class="insight-head"><span>FIELD NOTES</span><span id="insight-total">00 / 03</span></div>
+      <div class="insight-meter"><i id="insight-meter"></i></div>
+      <div class="insight-items" id="insight-items"><span class="empty-insight">Three truths are buried in the pitch.</span></div>
+    </aside>
+    <div class="gesture-hint"><span>↔</span> DRAG TO LOOK AROUND</div>
+    <section class="conversation" aria-live="polite" aria-label="Conversation">
+      <div class="speaker-row"><span class="speaker-icon">✳</span><div><span class="speaker-name" id="speaker-name">THE LUMEN</span><span class="speaker-status" id="speaker-status">VOICE TRANSMITTING</span></div><span class="message-index" id="message-index">01</span></div>
+      <p class="message" id="message">You made it through the threshold. Most people ask how to join. You look like someone who wants to know what joining means.</p>
+      <div class="question-label"><span>YOUR QUESTIONS</span><span>CHOOSE A THREAD TO PULL</span></div>
+      <div class="question-list" id="question-list"></div>
+      <form class="custom-question" id="custom-form"><span class="input-glyph">↳</span><input id="custom-input" maxlength="120" placeholder="Or ask your own question…" aria-label="Ask your own question"><button type="submit" aria-label="Send question">↗</button></form>
+      <div class="end-state" id="end-state" hidden><span>✦ THE INTERVIEW IS COMPLETE</span><button id="restart-end">BEGIN AGAIN <b>↺</b></button></div>
+    </section>
+    <div class="bottom-note"><span>AN EXPERIMENT IN BELIEF &amp; BUSINESS</span><span>v. 1.0 &nbsp;·&nbsp; NO EQUITY REQUIRED</span></div>
+    <div class="toast" id="toast" role="status"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
